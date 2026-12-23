@@ -24,11 +24,7 @@ impl Render for VortexPlayer {
                     .flex()
                     .items_center()
                     .justify_center()
-                    .child(
-                        div()
-                            .text_lg()
-                            .child("Drop a media file here to begin"),
-                    ),
+                    .child("Drop a media file here to begin"),
             )
             .child(
                 div()
@@ -42,16 +38,9 @@ impl Render for VortexPlayer {
 
 fn main() {
     Application::new().run(|cx: &mut App| {
-        cx.open_window(
-            WindowOptions {
-                window_bounds: Some(WindowBounds::Centered(Bounds::整(
-                    point(px(0.), px(0.)),
-                    size(px(1100.), px(700.)),
-                ))),
-                ..Default::default()
-            },
-            |_window, cx| cx.new(|_| VortexPlayer),
-        )
+        cx.open_window(WindowOptions::default(), |_window, cx| {
+            cx.new(|_| VortexPlayer)
+        })
         .expect("failed to open Vortex Player window");
     });
 }
